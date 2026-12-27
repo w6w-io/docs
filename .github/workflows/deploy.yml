@@ -31,7 +31,8 @@ jobs:
     # Pages *project* below IS named `w6w-docs`; don't conflate the two when editing this guard.
     if: github.repository == 'w6w-io/docs'
     name: Type-check + build + deploy
-    runs-on: ubuntu-latest
+    # The production token is restricted to the approved deployment runner network.
+    runs-on: [self-hosted, w6w]
     steps:
       # The docs repo is checked out into `docs/` and its six source repos beside it, so the
       # importer's root is the common parent (`$GITHUB_WORKSPACE/sources`).
